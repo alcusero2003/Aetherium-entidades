@@ -24,6 +24,14 @@ Este catálogo define el primer lote de criaturas planeadas. Es una especificaci
 | `aetherium:dragon_ancestral` | Dragón Ancestral | Jefe | Trono del Primer Dragón | Jefe de mundo |
 | `aetherium:reina_de_obsidiana` | Reina de Obsidiana | Jefe | Reino de Ceniza | Jefa de mazmorra |
 
+## Límite de poder y temática celestial
+
+- El mundo Celestial no tendrá dioses como entidades, jefes, mobs invocables ni criaturas combatibles.
+- La categoría máxima de seres con apariencia o naturaleza celestial serán los ángeles y sus variantes; no habrá entidades que representen dioses ni seres presentados como superiores a ellos.
+- Los dioses podrán existir únicamente como referencias de lore, estatuas, templos, escritos, símbolos o historia ambiental, nunca como entidades vivas controladas por el juego.
+- Los jefes celestiales serán guardianes, ángeles caídos, serafines o criaturas guardianas, sin atribuirles identidad divina.
+- Esta restricción se aplica a modelos, nombres, lore, IA, catálogos, botines y futuras expansiones.
+
 ## Reglas de diseño
 
 - Siluetas legibles y geometría cúbica estilo Minecraft.
