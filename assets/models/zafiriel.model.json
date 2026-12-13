@@ -6,9 +6,14 @@
   "coordinate_unit": "pixel",
   "texture": {
     "id": "aetherium:entity/zafiriel",
-    "size": [64, 64],
+    "size": [
+      64,
+      64
+    ],
     "file": "assets/aetherium/textures/entity/zafiriel.png",
-    "status": "atlas-layout-pending"
+    "status": "generated-and-packaged-by-fabric-build",
+    "source": "mod-fabric/src/main/texture-source/zafiriel.png.b64",
+    "uv_status": "atlas-generated; final per-cube UV assignment pending renderer"
   },
   "render": {
     "shadow_radius": 0.28,
@@ -21,34 +26,462 @@
     }
   },
   "parts": [
-    {"name":"body","parent":"root","from":[-4,4,-5],"to":[4,10,5],"pivot":[0,7,0],"material":"fur_white"},
-    {"name":"chest","parent":"body","from":[-3,3,-5.8],"to":[3,8,0],"pivot":[0,6,0],"material":"fur_pearl"},
-    {"name":"neck","parent":"body","from":[-3,6,-8],"to":[3,11,-3],"pivot":[0,8,-4],"material":"fur_white"},
-    {"name":"head","parent":"neck","from":[-4,8,-11],"to":[4,15,-4],"pivot":[0,10,-7],"material":"fur_white"},
-    {"name":"muzzle","parent":"head","from":[-2.5,7,-13],"to":[2.5,10,-9],"pivot":[0,9,-10],"material":"fur_pearl"},
-    {"name":"nose","parent":"muzzle","from":[-1,8,-13.5],"to":[1,9,-12.5],"pivot":[0,8.5,-13],"material":"nose_ice"},
-    {"name":"ear_left","parent":"head","from":[-4,14,-9],"to":[-1,20,-6],"pivot":[-2.5,14,-7.5],"material":"fur_white"},
-    {"name":"ear_right","parent":"head","from":[1,14,-9],"to":[4,20,-6],"pivot":[2.5,14,-7.5],"material":"fur_white"},
-    {"name":"ear_inner_left","parent":"ear_left","from":[-3.5,15,-9.2],"to":[-1.5,18,-8.8],"pivot":[-2.5,15,-9],"material":"ear_pearl"},
-    {"name":"ear_inner_right","parent":"ear_right","from":[1.5,15,-9.2],"to":[3.5,18,-8.8],"pivot":[2.5,15,-9],"material":"ear_pearl"},
-    {"name":"eye_left","parent":"head","from":[-3.5,11,-11.2],"to":[-2,13,-10.8],"pivot":[-2.75,12,-11],"material":"eye_ice"},
-    {"name":"eye_right","parent":"head","from":[2,11,-11.2],"to":[3.5,13,-10.8],"pivot":[2.75,12,-11],"material":"eye_ice"},
-    {"name":"forehead_sapphire","parent":"head","from":[-1.5,14,-10.9],"to":[1.5,17,-9.7],"pivot":[0,15.5,-10.3],"material":"sapphire_blue","emissive":true},
-    {"name":"front_leg_left","parent":"body","from":[-4,0,-4],"to":[-1,5,-1],"pivot":[-2.5,5,-2.5],"material":"fur_white"},
-    {"name":"front_leg_right","parent":"body","from":[1,0,-4],"to":[4,5,-1],"pivot":[2.5,5,-2.5],"material":"fur_white"},
-    {"name":"back_leg_left","parent":"body","from":[-4,0,2],"to":[-1,5,5],"pivot":[-2.5,5,3.5],"material":"fur_white"},
-    {"name":"back_leg_right","parent":"body","from":[1,0,2],"to":[4,5,5],"pivot":[2.5,5,3.5],"material":"fur_white"},
-    {"name":"tail_base","parent":"body","from":[-2,7,4],"to":[2,10,8],"pivot":[0,8.5,5],"material":"fur_white"},
-    {"name":"tail_mid","parent":"tail_base","from":[-2.5,8,7],"to":[2.5,12,11],"pivot":[0,9,8],"material":"fur_white"},
-    {"name":"tail_tip","parent":"tail_mid","from":[-2,10,10],"to":[2,14,14],"pivot":[0,11,11],"material":"fur_pearl"}
+    {
+      "name": "body",
+      "parent": "root",
+      "from": [
+        -4,
+        4,
+        -5
+      ],
+      "to": [
+        4,
+        10,
+        5
+      ],
+      "pivot": [
+        0,
+        7,
+        0
+      ],
+      "material": "fur_white"
+    },
+    {
+      "name": "chest",
+      "parent": "body",
+      "from": [
+        -3,
+        3,
+        -5.8
+      ],
+      "to": [
+        3,
+        8,
+        0
+      ],
+      "pivot": [
+        0,
+        6,
+        0
+      ],
+      "material": "fur_pearl"
+    },
+    {
+      "name": "neck",
+      "parent": "body",
+      "from": [
+        -3,
+        6,
+        -8
+      ],
+      "to": [
+        3,
+        11,
+        -3
+      ],
+      "pivot": [
+        0,
+        8,
+        -4
+      ],
+      "material": "fur_white"
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "from": [
+        -4,
+        8,
+        -11
+      ],
+      "to": [
+        4,
+        15,
+        -4
+      ],
+      "pivot": [
+        0,
+        10,
+        -7
+      ],
+      "material": "fur_white"
+    },
+    {
+      "name": "muzzle",
+      "parent": "head",
+      "from": [
+        -2.5,
+        7,
+        -13
+      ],
+      "to": [
+        2.5,
+        10,
+        -9
+      ],
+      "pivot": [
+        0,
+        9,
+        -10
+      ],
+      "material": "fur_pearl"
+    },
+    {
+      "name": "nose",
+      "parent": "muzzle",
+      "from": [
+        -1,
+        8,
+        -13.5
+      ],
+      "to": [
+        1,
+        9,
+        -12.5
+      ],
+      "pivot": [
+        0,
+        8.5,
+        -13
+      ],
+      "material": "nose_ice"
+    },
+    {
+      "name": "ear_left",
+      "parent": "head",
+      "from": [
+        -4,
+        14,
+        -9
+      ],
+      "to": [
+        -1,
+        20,
+        -6
+      ],
+      "pivot": [
+        -2.5,
+        14,
+        -7.5
+      ],
+      "material": "fur_white"
+    },
+    {
+      "name": "ear_right",
+      "parent": "head",
+      "from": [
+        1,
+        14,
+        -9
+      ],
+      "to": [
+        4,
+        20,
+        -6
+      ],
+      "pivot": [
+        2.5,
+        14,
+        -7.5
+      ],
+      "material": "fur_white"
+    },
+    {
+      "name": "ear_inner_left",
+      "parent": "ear_left",
+      "from": [
+        -3.5,
+        15,
+        -9.2
+      ],
+      "to": [
+        -1.5,
+        18,
+        -8.8
+      ],
+      "pivot": [
+        -2.5,
+        15,
+        -9
+      ],
+      "material": "ear_pearl"
+    },
+    {
+      "name": "ear_inner_right",
+      "parent": "ear_right",
+      "from": [
+        1.5,
+        15,
+        -9.2
+      ],
+      "to": [
+        3.5,
+        18,
+        -8.8
+      ],
+      "pivot": [
+        2.5,
+        15,
+        -9
+      ],
+      "material": "ear_pearl"
+    },
+    {
+      "name": "eye_left",
+      "parent": "head",
+      "from": [
+        -3.5,
+        11,
+        -11.2
+      ],
+      "to": [
+        -2,
+        13,
+        -10.8
+      ],
+      "pivot": [
+        -2.75,
+        12,
+        -11
+      ],
+      "material": "eye_ice"
+    },
+    {
+      "name": "eye_right",
+      "parent": "head",
+      "from": [
+        2,
+        11,
+        -11.2
+      ],
+      "to": [
+        3.5,
+        13,
+        -10.8
+      ],
+      "pivot": [
+        2.75,
+        12,
+        -11
+      ],
+      "material": "eye_ice"
+    },
+    {
+      "name": "forehead_sapphire",
+      "parent": "head",
+      "from": [
+        -1.5,
+        14,
+        -10.9
+      ],
+      "to": [
+        1.5,
+        17,
+        -9.7
+      ],
+      "pivot": [
+        0,
+        15.5,
+        -10.3
+      ],
+      "material": "sapphire_blue",
+      "emissive": true
+    },
+    {
+      "name": "front_leg_left",
+      "parent": "body",
+      "from": [
+        -4,
+        0,
+        -4
+      ],
+      "to": [
+        -1,
+        5,
+        -1
+      ],
+      "pivot": [
+        -2.5,
+        5,
+        -2.5
+      ],
+      "material": "fur_white"
+    },
+    {
+      "name": "front_leg_right",
+      "parent": "body",
+      "from": [
+        1,
+        0,
+        -4
+      ],
+      "to": [
+        4,
+        5,
+        -1
+      ],
+      "pivot": [
+        2.5,
+        5,
+        -2.5
+      ],
+      "material": "fur_white"
+    },
+    {
+      "name": "back_leg_left",
+      "parent": "body",
+      "from": [
+        -4,
+        0,
+        2
+      ],
+      "to": [
+        -1,
+        5,
+        5
+      ],
+      "pivot": [
+        -2.5,
+        5,
+        3.5
+      ],
+      "material": "fur_white"
+    },
+    {
+      "name": "back_leg_right",
+      "parent": "body",
+      "from": [
+        1,
+        0,
+        2
+      ],
+      "to": [
+        4,
+        5,
+        5
+      ],
+      "pivot": [
+        2.5,
+        5,
+        3.5
+      ],
+      "material": "fur_white"
+    },
+    {
+      "name": "tail_base",
+      "parent": "body",
+      "from": [
+        -2,
+        7,
+        4
+      ],
+      "to": [
+        2,
+        10,
+        8
+      ],
+      "pivot": [
+        0,
+        8.5,
+        5
+      ],
+      "material": "fur_white"
+    },
+    {
+      "name": "tail_mid",
+      "parent": "tail_base",
+      "from": [
+        -2.5,
+        8,
+        7
+      ],
+      "to": [
+        2.5,
+        12,
+        11
+      ],
+      "pivot": [
+        0,
+        9,
+        8
+      ],
+      "material": "fur_white"
+    },
+    {
+      "name": "tail_tip",
+      "parent": "tail_mid",
+      "from": [
+        -2,
+        10,
+        10
+      ],
+      "to": [
+        2,
+        14,
+        14
+      ],
+      "pivot": [
+        0,
+        11,
+        11
+      ],
+      "material": "fur_pearl"
+    }
   ],
   "animation_blueprints": {
-    "idle": {"loop": true, "tracks": ["body:breath_y:0.12", "ear_left:rotate_x:2", "ear_right:rotate_x:-2", "tail_mid:rotate_x:3"]},
-    "walk": {"loop": true, "tracks": ["front_leg_left:rotate_x:22", "front_leg_right:rotate_x:-22", "back_leg_left:rotate_x:-22", "back_leg_right:rotate_x:22", "tail_base:rotate_x:4"]},
-    "sit": {"loop": false, "tracks": ["body:translate_y:-1", "back_leg_left:fold:1", "back_leg_right:fold:1", "tail_mid:rotate_x:10"]},
-    "sniff": {"loop": false, "tracks": ["head:rotate_x:12", "ear_left:rotate_x:5", "ear_right:rotate_x:5"]},
-    "startle": {"loop": false, "tracks": ["head:translate_y:1", "ear_left:rotate_x:-12", "ear_right:rotate_x:-12", "tail_base:rotate_x:-12"]},
-    "sleep": {"loop": true, "tracks": ["head:rotate_z:18", "body:breath_y:0.06", "tail_mid:fold:1"]}
+    "idle": {
+      "loop": true,
+      "tracks": [
+        "body:breath_y:0.12",
+        "ear_left:rotate_x:2",
+        "ear_right:rotate_x:-2",
+        "tail_mid:rotate_x:3"
+      ]
+    },
+    "walk": {
+      "loop": true,
+      "tracks": [
+        "front_leg_left:rotate_x:22",
+        "front_leg_right:rotate_x:-22",
+        "back_leg_left:rotate_x:-22",
+        "back_leg_right:rotate_x:22",
+        "tail_base:rotate_x:4"
+      ]
+    },
+    "sit": {
+      "loop": false,
+      "tracks": [
+        "body:translate_y:-1",
+        "back_leg_left:fold:1",
+        "back_leg_right:fold:1",
+        "tail_mid:rotate_x:10"
+      ]
+    },
+    "sniff": {
+      "loop": false,
+      "tracks": [
+        "head:rotate_x:12",
+        "ear_left:rotate_x:5",
+        "ear_right:rotate_x:5"
+      ]
+    },
+    "startle": {
+      "loop": false,
+      "tracks": [
+        "head:translate_y:1",
+        "ear_left:rotate_x:-12",
+        "ear_right:rotate_x:-12",
+        "tail_base:rotate_x:-12"
+      ]
+    },
+    "sleep": {
+      "loop": true,
+      "tracks": [
+        "head:rotate_z:18",
+        "body:breath_y:0.06",
+        "tail_mid:fold:1"
+      ]
+    }
   },
   "notes": [
     "Diseño cúbico de criatura Minecraft: volúmenes rectangulares, silueta legible y sin anatomía realista.",
