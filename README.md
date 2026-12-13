@@ -43,6 +43,6 @@ Los dioses, dioses olvidados, constelaciones/deidades y dioses demonio no serán
 
 ## Versionado y estado
 
-Versión actual: **0.4.0**. La integración inicial Paper/Fabric compila en CI. Se añadieron fuentes geométricas cúbicas y paleta pixel-art de Zafiriel; todavía falta el PNG final, renderer Fabric, animaciones ejecutables y pruebas dentro de Minecraft.
+Versión actual: **0.5.0**. Se añadió la fuente pixel-art 64x64 de Zafiriel y una tarea Gradle que la empaqueta como PNG dentro de los recursos Fabric. El modelo geométrico existe como fuente, pero el renderer, las UV definitivas, las animaciones ejecutables y las pruebas dentro de Minecraft siguen pendientes.
 
 Consulta `docs/IMPLEMENTATION_STATUS.md` para distinguir claramente lo implementado de lo pendiente. No hay aparición automática ni instalación en producción.
