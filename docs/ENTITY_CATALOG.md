@@ -1,12 +1,12 @@
 # Catálogo inicial de entidades
 
-Este catálogo define el primer lote de criaturas planeadas. Es una especificación de diseño, no indica que ya estén registradas o implementadas en el juego.
+Este catálogo define las criaturas planeadas. Es una especificación de diseño, no indica que ya estén registradas o implementadas como mobs en el juego.
 
 ## Islas Celestiales
 
 | ID | Nombre | Tipo | Zona | Rol |
 |---|---|---|---|---|
-| `aetherium:zorrito_zafiro_celeste` | Zorrito del Zafiro Celeste | Pasiva | Jardines del Edén | Criatura rara, exploración y vínculo |
+| `aetherium:zafiriel` | Zafiriel | Pasiva | Jardines del Edén | Criatura rara, exploración y vínculo |
 | `aetherium:ciervo_auroral` | Ciervo Auroral | Pasiva | Jardines del Edén | Fauna y recurso cosmético |
 | `aetherium:buho_de_las_constelaciones` | Búho de las Constelaciones | Neutral | Islas del Firmamento | Vigía nocturno |
 | `aetherium:guardian_de_marmol` | Guardián de Mármol | Hostil | Ruinas de los Dioses | Protector de ruinas |
@@ -36,9 +36,11 @@ Este catálogo define el primer lote de criaturas planeadas. Es una especificaci
 
 - Siluetas legibles y geometría cúbica estilo Minecraft.
 - Texturas pixel-art con paletas diferenciadas por especie.
-- El Zorrito del Zafiro Celeste tendrá pelaje completamente blanco y un zafiro azul o celeste incrustado en el centro de la frente; el brillo de la gema será sutil y no cambiará su estética cúbica de Minecraft.
+- Zafiriel tiene pelaje completamente blanco y un zafiro azul o celeste incrustado en el centro de la frente; el brillo es sutil y la gema forma parte de su diseño.
 - Animaciones con estados claros: idle, caminar, correr, atacar, recibir daño, morir y habilidades especiales cuando correspondan.
 - IA y daño calculados por el servidor; efectos y renderizado en cliente.
 - Cada criatura tendrá atributos, hábitat, comportamiento, drops, sonidos y nivel de amenaza documentados antes de implementarse.
 - No usar GeckoLib como dependencia obligatoria por defecto; evaluar primero animación nativa o una solución ligera.
-- El catálogo podrá crecer sin alterar los identificadores ya publicados.
+- El catálogo podrá crecer sin alterar identificadores ya publicados.
+
+Consulta `CREATURE_DESIGN_SPECS.md` para las fichas detalladas de Zafiriel, Guardián de Mármol y Wyvern de Ceniza.
