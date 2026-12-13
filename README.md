@@ -43,6 +43,6 @@ Los dioses, dioses olvidados, constelaciones/deidades y dioses demonio no serán
 
 ## Versionado y estado
 
-Versión actual: **0.3.0**. Esta actualización establece las fichas de diseño detalladas del primer lote y fija el identificador definitivo de Zafiriel (`aetherium:zafiriel`).
+Versión actual: **0.4.0**. La integración inicial Paper/Fabric compila en CI. Se añadieron fuentes geométricas cúbicas y paleta pixel-art de Zafiriel; todavía falta el PNG final, renderer Fabric, animaciones ejecutables y pruebas dentro de Minecraft.
 
-Estado: catálogo y especificaciones de diseño preparados. Los modelos, texturas, animaciones, IA, aparición y combate todavía requieren implementación y validación en CI y en Minecraft.
+Consulta `docs/IMPLEMENTATION_STATUS.md` para distinguir claramente lo implementado de lo pendiente. No hay aparición automática ni instalación en producción.
