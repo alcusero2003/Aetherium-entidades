@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "aetherium_entities",
+  "version": "${version}",
+  "name": "AETHERIUM ENTIDADES",
+  "description": "Capa visual cliente para las criaturas Celestiales y Dracónicas de AETHERIUM.",
+  "authors": ["AETHERIUM"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.aetherium.entities.client.AetheriumEntitiesClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
