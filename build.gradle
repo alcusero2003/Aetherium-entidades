@@ -1,0 +1,15 @@
+plugins {
+    id "base"
+}
+
+group = "com.aetherium.entities"
+version = file("VERSION").text.trim()
+
+allprojects {
+    group = rootProject.group
+    version = rootProject.version
+    repositories {
+        mavenCentral()
+        maven { url = "https://repo.papermc.io/repository/maven-public/" }
+    }
+}
