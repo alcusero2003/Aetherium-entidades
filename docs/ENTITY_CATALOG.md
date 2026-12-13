@@ -6,7 +6,7 @@ Este catálogo define el primer lote de criaturas planeadas. Es una especificaci
 
 | ID | Nombre | Tipo | Zona | Rol |
 |---|---|---|---|---|
-| `aetherium:zorrito_susurrante_jade` | Zorrito Susurrante de Jade | Pasiva | Jardines del Edén | Criatura rara, exploración y vínculo |
+| `aetherium:zorrito_zafiro_celeste` | Zorrito del Zafiro Celeste | Pasiva | Jardines del Edén | Criatura rara, exploración y vínculo |
 | `aetherium:ciervo_auroral` | Ciervo Auroral | Pasiva | Jardines del Edén | Fauna y recurso cosmético |
 | `aetherium:buho_de_las_constelaciones` | Búho de las Constelaciones | Neutral | Islas del Firmamento | Vigía nocturno |
 | `aetherium:guardian_de_marmol` | Guardián de Mármol | Hostil | Ruinas de los Dioses | Protector de ruinas |
@@ -36,6 +36,7 @@ Este catálogo define el primer lote de criaturas planeadas. Es una especificaci
 
 - Siluetas legibles y geometría cúbica estilo Minecraft.
 - Texturas pixel-art con paletas diferenciadas por especie.
+- El Zorrito del Zafiro Celeste tendrá pelaje completamente blanco y un zafiro azul o celeste incrustado en el centro de la frente; el brillo de la gema será sutil y no cambiará su estética cúbica de Minecraft.
 - Animaciones con estados claros: idle, caminar, correr, atacar, recibir daño, morir y habilidades especiales cuando correspondan.
 - IA y daño calculados por el servidor; efectos y renderizado en cliente.
 - Cada criatura tendrá atributos, hábitat, comportamiento, drops, sonidos y nivel de amenaza documentados antes de implementarse.
