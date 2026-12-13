@@ -16,13 +16,48 @@
     "sapphire_shadow": "#07518F"
   },
   "regions": {
-    "head": [0, 0, 24, 20],
-    "body": [24, 0, 48, 20],
-    "legs": [0, 20, 24, 40],
-    "tail": [24, 20, 48, 40],
-    "ears_and_muzzle": [48, 0, 64, 24],
-    "sapphire": [48, 24, 56, 32],
-    "detail_and_padding": [48, 32, 64, 48]
+    "head": [
+      0,
+      0,
+      24,
+      20
+    ],
+    "body": [
+      24,
+      0,
+      48,
+      20
+    ],
+    "legs": [
+      0,
+      20,
+      24,
+      40
+    ],
+    "tail": [
+      24,
+      20,
+      48,
+      40
+    ],
+    "ears_and_muzzle": [
+      48,
+      0,
+      64,
+      24
+    ],
+    "sapphire": [
+      48,
+      24,
+      56,
+      32
+    ],
+    "detail_and_padding": [
+      48,
+      32,
+      64,
+      48
+    ]
   },
   "pixel_rules": [
     "Usar agrupaciones de píxeles duras; sin blur ni degradados suaves.",
@@ -30,5 +65,7 @@
     "El zafiro usa centro celeste, borde azul intenso y un único píxel de brillo blanco.",
     "No añadir contornos negros gruesos: conservar lectura vanilla de Minecraft."
   ],
-  "status": "palette-and-uv-plan-only; PNG texture not generated yet"
+  "status": "pixel-atlas-generated-and-packaged-by-gradle; per-face-uv-assignment-pending",
+  "generated_png": "assets/aetherium/textures/entity/zafiriel.png",
+  "source_file": "mod-fabric/src/main/texture-source/zafiriel.png.b64"
 }
