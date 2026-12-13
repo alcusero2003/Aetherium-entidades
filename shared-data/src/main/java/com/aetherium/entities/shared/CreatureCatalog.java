@@ -7,7 +7,7 @@ import static com.aetherium.entities.shared.CreatureDefinition.*;
 
 public final class CreatureCatalog {
     private static final List<CreatureDefinition> INITIAL = List.of(
-            new CreatureDefinition("aetherium:zorrito_zafiro_celeste", "Zorrito del Zafiro Celeste",
+            new CreatureDefinition("aetherium:zafiriel", "Zafiriel",
                     World.CELESTIAL, Temperament.PASSIVE, Threat.RARE, "Jardines del Edén"),
             new CreatureDefinition("aetherium:guardian_de_marmol", "Guardián de Mármol",
                     World.CELESTIAL, Temperament.HOSTILE, Threat.ELITE, "Ruinas de los Dioses"),
