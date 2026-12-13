@@ -40,8 +40,8 @@ El plugin mantiene la autoridad del juego. El mod cliente presenta las entidades
 
 ## Versionado
 
-El proyecto comienza en versión `0.1.0`. Cada actualización funcional incrementará la versión y mantendrá sincronizados los metadatos de los módulos que se publiquen.
+La base técnica inicial se encuentra en versión `0.2.0`. Cada actualización funcional incrementará la versión y mantendrá sincronizados los metadatos de los módulos que se publiquen.
 
 ## Estado
 
-Estructura inicial del repositorio. Las entidades todavía no se consideran implementadas ni probadas en Minecraft. El desarrollo continuará en una rama de trabajo, sin integrar cambios automáticamente en `main`.
+Base técnica `0.2.0` creada en la rama de desarrollo: módulos Gradle para Paper, Fabric y datos compartidos; catálogo tipado inicial con tres criaturas; comando administrativo de estado; y workflow de compilación y publicación de artefactos. Todavía no hay modelos, texturas, IA, aparición ni combate implementados. La compilación de CI debe confirmarse antes de distribuir los JAR. Los cambios permanecen en la rama de trabajo y no se integran automáticamente en `main`.
