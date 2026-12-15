@@ -27,6 +27,14 @@ jobs:
           gradle-version: "8.12.1"
       - name: Build all modules
         run: gradle clean build
+      - name: Verify Paper plugin contains shared catalog
+        shell: bash
+        run: |
+          JAR=$(find plugin-paper/build/libs -maxdepth 1 -name '*.jar' ! -name '*sources*' | head -n 1)
+          test -n "$JAR"
+          jar tf "$JAR" | grep -Fx 'com/aetherium/entities/shared/CreatureCatalog.class'
+          jar tf "$JAR" | grep -Fx 'com/aetherium/entities/shared/CreatureDefinition.class'
+          jar tf "$JAR" | grep -Fx 'plugin.yml'
       - name: Upload Paper and Fabric artifacts
         uses: actions/upload-artifact@v4
         with:
