@@ -1,0 +1,46 @@
+name: Build AETHERIUM-ENTIDADES
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.12.1"
+      - name: Build all modules
+        run: gradle clean build
+      - name: Verify Paper plugin contains shared catalog
+        shell: bash
+        run: |
+          JAR=$(find plugin-paper/build/libs -maxdepth 1 -name '*.jar' ! -name '*sources*' | head -n 1)
+          test -n "$JAR"
+          jar tf "$JAR" | grep -Fx 'com/aetherium/entities/shared/CreatureCatalog.class'
+          jar tf "$JAR" | grep -Fx 'com/aetherium/entities/shared/CreatureDefinition.class'
+          jar tf "$JAR" | grep -Fx 'plugin.yml'
+      - name: Upload Paper and Fabric artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aetherium-entidades-${{ github.sha }}
+          path: |
+            plugin-paper/build/libs/*.jar
+            mod-fabric/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14

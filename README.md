@@ -4,44 +4,45 @@ Repositorio dedicado exclusivamente a las entidades de los mundos Celestial y Dr
 
 ## Alcance
 
-Este repositorio concentra los recursos y la implementación de criaturas:
 - Entidades pasivas, neutrales, hostiles y jefes.
-- Variantes, monturas y criaturas raras.
-- Modelos y texturas cúbicas compatibles con la estética de Minecraft.
+- Modelos cúbicos y texturas pixel-art.
 - Animaciones, sonidos, atributos, IA, habilidades y botines.
-- Datos compartidos para que el servidor Paper conserve la autoridad sobre aparición, combate, recompensas y persistencia.
+- Datos compartidos entre servidor Paper y cliente Fabric.
 
-## Mundos cubiertos
+## Arquitectura
 
-### Celestial
-Criaturas de las Islas Celestiales, Jardines del Edén, Ruinas de los Dioses, Islas del Firmamento y regiones corrompidas.
-
-### Dracónico
-Criaturas de la Cordillera de los Dragones, Reino de Ceniza, Cavernas del Corazón, Necrópolis de Dragones y territorios del Primer Dragón.
-
-## Arquitectura prevista
-
-- `plugin-paper/`: registro, aparición, IA, combate, botín, jefes y persistencia en Paper 1.21.4.
-- `mod-fabric/`: renderizado, modelos, animaciones, partículas y sonidos del cliente Fabric 1.21.4.
+- `plugin-paper/`: autoridad del servidor para registro, aparición, IA, combate, recompensas y persistencia.
+- `mod-fabric/`: presentación cliente de modelos, animaciones, partículas y sonidos.
 - `shared-data/`: identificadores, catálogos y definiciones compartidas.
 - `assets/`: fuentes de modelos, texturas y audio.
+- `docs/`: catálogo, límites de diseño y fichas de criaturas.
 
-El plugin mantiene la autoridad del juego. El mod cliente presenta las entidades y sus efectos visuales; no decide resultados de combate ni recompensas.
+## Primer lote de criaturas
 
-## Compatibilidad y criterios
+1. **Zafiriel** — criatura pasiva rara de los Jardines del Edén.
+2. **Guardián de Mármol** — protector hostil de élite de las Ruinas de los Dioses.
+3. **Wyvern de Ceniza** — depredador volador hostil de élite de la Cordillera de los Dragones.
+
+Las fichas completas están en `docs/CREATURE_DESIGN_SPECS.md`.
+
+## Compatibilidad y rendimiento
 
 - Minecraft Java 1.21.4.
 - Java 21.
 - Paper para servidor y Fabric para cliente.
-- Prioridad a rendimiento y compatibilidad con equipos modestos.
-- No exigir GeckoLib ni otra dependencia pesada sin una necesidad demostrada.
-- Mantener geometría, proporciones y lectura visual propias de Minecraft: formas cúbicas y texturas pixeladas, no criaturas redondeadas de estilo ajeno.
+- Prioridad a equipos modestos: IA acotada, partículas moderadas y sin dependencias pesadas obligatorias.
+- No exigir GeckoLib por defecto; evaluar primero animación nativa o una solución ligera.
+- Mantener geometría Minecraft: formas cúbicas y texturas pixeladas.
 - Los sistemas de razas, clases, rangos, clanes y divinidades se integran mediante APIs o canales existentes; no se duplican aquí.
 
-## Versionado
+## Autoridad y seguridad de juego
 
-El proyecto comienza en versión `0.1.0`. Cada actualización funcional incrementará la versión y mantendrá sincronizados los metadatos de los módulos que se publiquen.
+El servidor controla IA, daño, objetivos, aparición, botín y persistencia. El cliente solo presenta los recursos visuales y sonoros. Las criaturas no se habilitarán en mundos de producción hasta completar implementación y pruebas.
 
-## Estado
+Los dioses, dioses olvidados, constelaciones/deidades y dioses demonio no serán entidades físicas, NPCs, mobs ni jefes. Su comunicación pertenece a sistemas de chat, ventanas y lore, fuera del alcance de este lote.
 
-Estructura inicial del repositorio. Las entidades todavía no se consideran implementadas ni probadas en Minecraft. El desarrollo continuará en una rama de trabajo, sin integrar cambios automáticamente en `main`.
+## Versionado y estado
+
+Versión actual: **0.5.0**. Se añadió la fuente pixel-art 64x64 de Zafiriel y una tarea Gradle que la empaqueta como PNG dentro de los recursos Fabric. El modelo geométrico existe como fuente, pero el renderer, las UV definitivas, las animaciones ejecutables y las pruebas dentro de Minecraft siguen pendientes.
+
+Consulta `docs/IMPLEMENTATION_STATUS.md` para distinguir claramente lo implementado de lo pendiente. No hay aparición automática ni instalación en producción.

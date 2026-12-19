@@ -1,0 +1,59 @@
+plugins {
+    id "fabric-loom" version "${loom_version}"
+}
+
+version = rootProject.version
+group = rootProject.group
+base { archivesName = "aetherium-entidades-client" }
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        aetherium_entities {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    implementation project(":shared-data")
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = "UTF-8"
+}
+
+/*
+ * Keep the authored pixel texture as base64 text in Git, then materialize the
+ * binary PNG into the processed resources. This avoids corrupt binary uploads
+ * through text-only repository tooling while packaging a normal PNG in the JAR.
+ */
+tasks.named("processResources").configure {
+    doLast {
+        def sourceTexture = file("src/main/texture-source/zafiriel.png.b64")
+        if (!sourceTexture.isFile()) {
+            throw new GradleException("Missing Zafiriel texture source: ${sourceTexture}")
+        }
+        def targetTexture = new File(destinationDir, "assets/aetherium/textures/entity/zafiriel.png")
+        targetTexture.parentFile.mkdirs()
+        targetTexture.bytes = java.util.Base64.decoder.decode(sourceTexture.text.trim())
+    }
+}

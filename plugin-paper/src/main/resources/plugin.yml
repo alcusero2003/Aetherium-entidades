@@ -1,0 +1,16 @@
+name: AETHERIUM-ENTIDADES
+version: ${version}
+main: com.aetherium.entities.paper.AetheriumEntitiesPlugin
+api-version: '1.21'
+softdepend: [AetheriumCore]
+description: Sistema de criaturas Celestiales y Dracónicas de AETHERIUM.
+author: AETHERIUM
+commands:
+  aetheriumentities:
+    description: Consulta y prueba el sistema de entidades AETHERIUM.
+    usage: /aetheriumentities <status|list|spawn>
+    permission: aetherium.entities.admin
+permissions:
+  aetherium.entities.admin:
+    description: Permite consultar y probar prototipos de entidades.
+    default: op

@@ -1,0 +1,32 @@
+plugins {
+    id "java"
+}
+
+dependencies {
+    compileOnly "io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT"
+    implementation project(":shared-data")
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = "UTF-8"
+}
+
+// Paper loads a single plugin JAR. Include the shared catalog classes in that
+// JAR instead of leaving them as an external Gradle project dependency.
+tasks.named("jar", Jar).configure {
+    from(project(":shared-data").sourceSets.main.output)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+processResources {
+    filteringCharset = "UTF-8"
+    filesMatching("plugin.yml") {
+        expand(version: project.version)
+    }
+}

@@ -1,0 +1,71 @@
+{
+  "format": "aetherium-pixel-palette",
+  "version": 1,
+  "texture": "assets/aetherium/textures/entity/zafiriel.png",
+  "size": "64x64",
+  "palette": {
+    "fur_white": "#F7FAFF",
+    "fur_highlight": "#FFFFFF",
+    "fur_pearl": "#DCE5F0",
+    "fur_shadow": "#AEBBCB",
+    "ear_pearl": "#E8BFCB",
+    "eye_ice": "#75CFF4",
+    "nose_ice": "#91B8D0",
+    "sapphire_blue": "#168BD8",
+    "sapphire_light": "#8BE8FF",
+    "sapphire_shadow": "#07518F"
+  },
+  "regions": {
+    "head": [
+      0,
+      0,
+      24,
+      20
+    ],
+    "body": [
+      24,
+      0,
+      48,
+      20
+    ],
+    "legs": [
+      0,
+      20,
+      24,
+      40
+    ],
+    "tail": [
+      24,
+      20,
+      48,
+      40
+    ],
+    "ears_and_muzzle": [
+      48,
+      0,
+      64,
+      24
+    ],
+    "sapphire": [
+      48,
+      24,
+      56,
+      32
+    ],
+    "detail_and_padding": [
+      48,
+      32,
+      64,
+      48
+    ]
+  },
+  "pixel_rules": [
+    "Usar agrupaciones de píxeles duras; sin blur ni degradados suaves.",
+    "Mantener el pelaje predominantemente blanco; sombras perla solo en caras inferiores y uniones.",
+    "El zafiro usa centro celeste, borde azul intenso y un único píxel de brillo blanco.",
+    "No añadir contornos negros gruesos: conservar lectura vanilla de Minecraft."
+  ],
+  "status": "pixel-atlas-generated-and-packaged-by-gradle; per-face-uv-assignment-pending",
+  "generated_png": "assets/aetherium/textures/entity/zafiriel.png",
+  "source_file": "mod-fabric/src/main/texture-source/zafiriel.png.b64"
+}
