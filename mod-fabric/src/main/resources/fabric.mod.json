@@ -10,6 +10,9 @@
   "entrypoints": {
     "client": ["com.aetherium.entities.client.AetheriumEntitiesClient"]
   },
+  "recommends": {
+    "aetherium": ">=0.4.0"
+  },
   "depends": {
     "fabricloader": ">=0.16.10",
     "minecraft": "1.21.4",
