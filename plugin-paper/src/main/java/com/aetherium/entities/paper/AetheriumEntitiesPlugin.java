@@ -1,5 +1,7 @@
 package com.aetherium.entities.paper;
 
+import com.aetherium.entities.paper.integration.AetheriumCoreLink;
+
 import com.aetherium.entities.shared.CreatureCatalog;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
@@ -12,6 +14,7 @@ import java.util.Optional;
 
 public final class AetheriumEntitiesPlugin extends JavaPlugin {
     private CreatureSpawnService spawnService;
+    private AetheriumCoreLink coreLink;
 
     @Override
     public void onEnable() {
@@ -19,6 +22,12 @@ public final class AetheriumEntitiesPlugin extends JavaPlugin {
         getLogger().info("AETHERIUM-ENTIDADES " + getPluginMeta().getVersion()
                 + " habilitado. Criaturas catalogadas: " + CreatureCatalog.all().size());
         getLogger().warning("Los spawns actuales son prototipos vanilla temporales; no son modelos finales.");
+        coreLink = AetheriumCoreLink.connect(this);
+    }
+
+    @Override
+    public void onDisable() {
+        if (coreLink != null) coreLink.close();
     }
 
     @Override
