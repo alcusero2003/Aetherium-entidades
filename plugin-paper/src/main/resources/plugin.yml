@@ -2,6 +2,7 @@ name: AETHERIUM-ENTIDADES
 version: ${version}
 main: com.aetherium.entities.paper.AetheriumEntitiesPlugin
 api-version: '1.21'
+softdepend: [AetheriumCore]
 description: Sistema de criaturas Celestiales y Dracónicas de AETHERIUM.
 author: AETHERIUM
 commands:
