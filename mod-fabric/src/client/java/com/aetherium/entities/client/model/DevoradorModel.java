@@ -3,25 +3,28 @@ package com.aetherium.entities.client.model;
 import net.minecraft.client.model.ModelData;
 import net.minecraft.client.model.ModelPart;
 import net.minecraft.client.model.ModelPartBuilder;
+import net.minecraft.client.model.ModelPartData;
 import net.minecraft.client.model.ModelTransform;
 import net.minecraft.client.model.TexturedModelData;
 import net.minecraft.client.render.entity.model.EntityModel;
 import net.minecraft.client.render.entity.model.EntityModelLayer;
-import net.minecraft.entity.mob.RavagerEntity;
+import net.minecraft.client.render.entity.state.RavagerEntityRenderState;
 import net.minecraft.util.Identifier;
 
-/** Procedural cuboid model for the Devorador, driven by its own articulated bone hierarchy. */
-public final class DevoradorModel extends EntityModel<RavagerEntity> {
+/** Articulated procedural model for the Devorador del Umbral. */
+public final class DevoradorModel extends EntityModel<RavagerEntityRenderState> {
     public static final EntityModelLayer LAYER = new EntityModelLayer(
             Identifier.of("aetherium_entities", "devorador_del_umbral"), "main");
 
-    private final ModelPart root, body, shell, head, jawLower;
+    private final ModelPart body;
+    private final ModelPart shell;
+    private final ModelPart head;
+    private final ModelPart jawLower;
     private final ModelPart[] legs;
     private final ModelPart[] feelers;
 
     public DevoradorModel(ModelPart root) {
         super(root);
-        this.root = root;
         body = root.getChild("body");
         shell = body.getChild("carapace");
         head = body.getChild("head");
@@ -38,11 +41,11 @@ public final class DevoradorModel extends EntityModel<RavagerEntity> {
 
     public static TexturedModelData getTexturedModelData() {
         ModelData data = new ModelData();
-        ModelPart root = data.getRoot();
-        ModelPart body = root.addChild("body", ModelPartBuilder.create()
+        ModelPartData root = data.getRoot();
+        ModelPartData body = root.addChild("body", ModelPartBuilder.create()
                 .uv(0, 0).cuboid(-6, -3, -7, 12, 6, 14)
                 .uv(0, 22).cuboid(-5, -5, -5, 10, 3, 11), ModelTransform.pivot(0, 8, 0));
-        ModelPart shell = body.addChild("carapace", ModelPartBuilder.create()
+        ModelPartData shell = body.addChild("carapace", ModelPartBuilder.create()
                 .uv(0, 38).cuboid(-6, -2, -7, 12, 4, 13)
                 .uv(38, 38).cuboid(-8, -1, -3, 3, 5, 8)
                 .uv(38, 38).cuboid(5, -1, -5, 4, 6, 8), ModelTransform.pivot(0, -2, 0));
@@ -50,7 +53,7 @@ public final class DevoradorModel extends EntityModel<RavagerEntity> {
                 .uv(48, 0).cuboid(-1, -5, -1, 2, 5, 2), ModelTransform.pivot(-4, -1, 0));
         shell.addChild("spines_right", ModelPartBuilder.create()
                 .uv(48, 0).cuboid(-1, -6, -1, 2, 6, 2), ModelTransform.pivot(4, -1, -2));
-        ModelPart head = body.addChild("head", ModelPartBuilder.create()
+        ModelPartData head = body.addChild("head", ModelPartBuilder.create()
                 .uv(0, 52).cuboid(-3, -3, -5, 6, 5, 6)
                 .uv(24, 52).cuboid(-1, -4, -4, 2, 1, 3), ModelTransform.pivot(0, -1, -6));
         head.addChild("jaw_upper", ModelPartBuilder.create()
@@ -86,38 +89,33 @@ public final class DevoradorModel extends EntityModel<RavagerEntity> {
     }
 
     @Override
-    public void setAngles(RavagerEntity entity, float limbAngle, float limbDistance,
-                          float animationProgress, float headYaw, float headPitch) {
-        root.pitch = 0;
+    public void setAngles(RavagerEntityRenderState state) {
         body.pitch = 0;
         body.roll = 0;
         shell.pitch = 0;
-        head.pitch = headPitch * 0.35f * ((float)Math.PI / 180f);
-        head.yaw = headYaw * 0.35f * ((float)Math.PI / 180f);
-        float moving = Math.min(1.0f, limbDistance);
-        float gait = (float)Math.sin(limbAngle * 0.8f) * moving;
-        body.pivotY = 8 + (float)Math.abs(gait) * 0.7f;
-        body.pitch = moving * 0.06f;
+        head.pitch = state.pitch * 0.0061f;
+        head.yaw = 0;
+
+        float gait = (float) Math.sin(state.age * 0.8f * state.limbFrequency)
+                * state.limbAmplitudeMultiplier;
+        body.pivotY = 8 + Math.abs(gait) * 0.7f;
+        body.pitch = Math.min(1.0f, state.limbAmplitudeMultiplier) * 0.06f;
         legs[0].pitch = gait * 0.8f;
         legs[1].pitch = -gait * 0.8f;
         legs[2].pitch = -gait * 0.65f;
         legs[3].pitch = gait * 0.65f;
         legs[4].pitch = -gait * 0.55f;
         legs[5].pitch = gait * 0.55f;
-        float breath = (float)Math.sin(animationProgress * 0.09f);
+
+        float breath = (float) Math.sin(state.age * 0.09f);
         shell.pitch = breath * 0.025f;
-        jawLower.pitch = (entity.getTarget() != null && entity.squaredDistanceTo(entity.getTarget()) < 9.0) ? -0.55f : -0.025f + breath * 0.025f;
-        feelers[0].roll = (float)Math.sin(animationProgress * 0.13f) * 0.22f;
-        feelers[1].pitch = (float)Math.sin(animationProgress * 0.11f) * 0.18f;
-        feelers[2].roll = -(float)Math.sin(animationProgress * 0.13f) * 0.22f;
-        if (entity.hurtTime > 0) body.roll = (float)Math.sin(animationProgress * 1.8f) * 0.16f;
-        if (entity.deathTime > 0) body.roll = Math.min(1.2f, entity.deathTime * 0.06f);
+        jawLower.pitch = state instanceof net.minecraft.client.render.entity.state.RavagerEntityRenderState ravager
+                && (ravager.attackTick > 0 || ravager.roarTick > 0)
+                ? -0.55f : -0.025f + breath * 0.025f;
+        feelers[0].roll = (float) Math.sin(state.age * 0.13f) * 0.22f;
+        feelers[1].pitch = (float) Math.sin(state.age * 0.11f) * 0.18f;
+        feelers[2].roll = -(float) Math.sin(state.age * 0.13f) * 0.22f;
+        if (state.hurt) body.roll = (float) Math.sin(state.age * 1.8f) * 0.16f;
+        if (state.deathTime > 0) body.roll = Math.min(1.2f, state.deathTime * 0.06f);
     }
-
-    @Override
-    public void setAngles(RavagerEntity entity) {
-        setAngles(entity, 0, 0, entity.age, 0, 0);
-    }
-
-    public ModelPart root() { return root; }
 }
