@@ -1,21 +1,8 @@
-plugins {
-    id "fabric-loom" version "${loom_version}"
-}
-
-version = rootProject.version
-group = rootProject.group
-base { archivesName = "aetherium-entidades-client" }
-
-loom {
-    splitEnvironmentSourceSets()
-    mods {
-        aetherium_entities {
-            sourceSet sourceSets.main
-            sourceSet sourceSets.client
-        }
-    }
-}
-
+plugins { id "fabric-loom" version "${loom_version}" }
+version=rootProject.version
+group=rootProject.group
+base { archivesName="aetherium-entidades-client" }
+loom { splitEnvironmentSourceSets(); mods { aetherium_entities { sourceSet sourceSets.main; sourceSet sourceSets.client } } }
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
@@ -23,37 +10,24 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     implementation project(":shared-data")
 }
-
 processResources {
     inputs.property "version", project.version
-    filesMatching("fabric.mod.json") {
-        expand "version": project.version
-    }
+    filesMatching("fabric.mod.json") { expand "version": project.version }
 }
-
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
-    withSourcesJar()
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.release = 21
-    options.encoding = "UTF-8"
-}
-
-/*
- * Keep the authored pixel texture as base64 text in Git, then materialize the
- * binary PNG into the processed resources. This avoids corrupt binary uploads
- * through text-only repository tooling while packaging a normal PNG in the JAR.
- */
+java { toolchain.languageVersion=JavaLanguageVersion.of(21); withSourcesJar() }
+tasks.withType(JavaCompile).configureEach { options.release=21; options.encoding="UTF-8" }
 tasks.named("processResources").configure {
     doLast {
-        def sourceTexture = file("src/main/texture-source/zafiriel.png.b64")
-        if (!sourceTexture.isFile()) {
-            throw new GradleException("Missing Zafiriel texture source: ${sourceTexture}")
+        def sources = [
+            "zafiriel.png.b64":"zafiriel.png",
+            "devorador_del_umbral.png.b64":"devorador_del_umbral.png"
+        ]
+        sources.each { sourceName, targetName ->
+            def sourceTexture=file("src/main/texture-source/"+sourceName)
+            if(!sourceTexture.isFile()) throw new GradleException("Missing texture source: ${sourceTexture}")
+            def target=new File(destinationDir,"assets/aetherium/textures/entity/"+targetName)
+            target.parentFile.mkdirs()
+            target.bytes=java.util.Base64.decoder.decode(sourceTexture.text.trim())
         }
-        def targetTexture = new File(destinationDir, "assets/aetherium/textures/entity/zafiriel.png")
-        targetTexture.parentFile.mkdirs()
-        targetTexture.bytes = java.util.Base64.decoder.decode(sourceTexture.text.trim())
     }
 }
