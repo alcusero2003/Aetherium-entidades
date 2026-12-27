@@ -25,7 +25,7 @@ tasks.named("processResources").configure {
         sources.each { sourceName, targetName ->
             def sourceTexture=file("src/main/texture-source/"+sourceName)
             if(!sourceTexture.isFile()) throw new GradleException("Missing texture source: ${sourceTexture}")
-            def target=new File(destinationDir,"assets/aetherium/textures/entity/"+targetName)
+            def target=new File(destinationDir,"assets/aetherium_entities/textures/entity/"+targetName)
             target.parentFile.mkdirs()
             target.bytes=java.util.Base64.decoder.decode(sourceTexture.text.trim())
         }

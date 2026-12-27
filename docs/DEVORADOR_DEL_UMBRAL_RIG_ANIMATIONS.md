@@ -4,6 +4,6 @@ Se incorpora un esqueleto jerárquico de 18 huesos en assets/models/devorador_de
 
 Los clips de assets/animations/devorador_del_umbral.animation.json cubren idle, crawl, stalk, lunge, attack, hurt y death, con keyframes por hueso.
 
-El módulo Fabric incluye BoneTransform, DevoradorRig y DevoradorAnimationController. El controlador evalúa las poses locales proceduralmente sin GeckoLib.
+El módulo Fabric incluye un modelo cúbico jerárquico con huesos separados, pivotes y animación procedural en cliente: respiración en reposo, marcha alternada de seis extremidades, movimiento de mandíbula y filamentos, sacudida al recibir daño y caída al morir. La integración usa un feature renderer de Ravager identificado por el nombre personalizado y no añade GeckoLib.
 
 LÍMITE: el rig y el evaluador ya existen como código, pero todavía falta conectarlos a un renderer Minecraft y sustituir visualmente el proxy Ravager. No se debe considerar el monstruo visualmente terminado ni listo para producción hasta esa integración y una prueba real en cliente Fabric 1.21.4.

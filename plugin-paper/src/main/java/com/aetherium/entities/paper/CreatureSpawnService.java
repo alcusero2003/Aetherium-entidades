@@ -41,7 +41,7 @@ public final class CreatureSpawnService {
     private Entity spawnAshWyvern(Location l){return l.getWorld().spawn(l,Phantom.class,e->{e.setSize(3);e.setAware(true);set(e,Attribute.MAX_HEALTH,80);e.setHealth(80);});}
     /** Ravager is a temporary hostile proxy until the custom Fabric renderer/entity pipeline is completed. */
     private Entity spawnDevorador(Location l){return l.getWorld().spawn(l,Ravager.class,e->{
-        e.setAware(true); e.setCanPickupItems(false); e.setRemoveWhenFarAway(false);
+        e.setAware(true); e.setCanPickupItems(false); e.setRemoveWhenFarAway(false); e.setInvisible(true);
         set(e,Attribute.MAX_HEALTH,160); set(e,Attribute.MOVEMENT_SPEED,.34);
         set(e,Attribute.ATTACK_DAMAGE,18); set(e,Attribute.KNOCKBACK_RESISTANCE,.75);
         e.setHealth(160);

@@ -20,6 +20,7 @@ public final class DevoradorModel extends EntityModel<RavagerEntity> {
     private final ModelPart[] feelers;
 
     public DevoradorModel(ModelPart root) {
+        super(root);
         this.root = root;
         body = root.getChild("body");
         shell = body.getChild("carapace");
@@ -105,7 +106,7 @@ public final class DevoradorModel extends EntityModel<RavagerEntity> {
         legs[5].pitch = gait * 0.55f;
         float breath = (float)Math.sin(animationProgress * 0.09f);
         shell.pitch = breath * 0.025f;
-        jawLower.pitch = entity.getAttacking() ? -0.55f : -0.025f + breath * 0.025f;
+        jawLower.pitch = (entity.getTarget() != null && entity.squaredDistanceTo(entity.getTarget()) < 9.0) ? -0.55f : -0.025f + breath * 0.025f;
         feelers[0].roll = (float)Math.sin(animationProgress * 0.13f) * 0.22f;
         feelers[1].pitch = (float)Math.sin(animationProgress * 0.11f) * 0.18f;
         feelers[2].roll = -(float)Math.sin(animationProgress * 0.13f) * 0.22f;

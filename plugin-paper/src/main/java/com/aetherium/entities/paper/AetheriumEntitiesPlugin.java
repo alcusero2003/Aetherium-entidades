@@ -19,7 +19,7 @@ public final class AetheriumEntitiesPlugin extends JavaPlugin {
         devoradorBehavior=new DevoradorBehavior(this);
         devoradorBehavior.start();
         getLogger().info("AETHERIUM-ENTIDADES "+getPluginMeta().getVersion()+" habilitado. Criaturas: "+CreatureCatalog.all().size());
-        getLogger().warning("El Devorador usa por ahora un Ravager como proxy hostil; el modelo Fabric aún no está conectado.");
+        getLogger().warning("El Devorador usa un Ravager invisible como hitbox e IA temporal; el cliente Fabric dibuja su modelo articulado.");
         coreLink=AetheriumCoreLink.connect(this);
     }
     @Override public void onDisable(){if(devoradorBehavior!=null)devoradorBehavior.stop();if(coreLink!=null)coreLink.close();}
