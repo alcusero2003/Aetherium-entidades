@@ -1,6 +1,6 @@
 # AETHERIUM-ENTIDADES
 
-Repositorio dedicado exclusivamente a las entidades de los mundos Celestial y Dracónico de AETHERIUM para Minecraft Java 1.21.4.
+Repositorio dedicado exclusivamente a las entidades de los mundos Celestial y Dracónico de AETHERIUM para Minecraft Java 26.4.1.
 
 ## Alcance
 
@@ -27,8 +27,8 @@ Las fichas completas están en `docs/CREATURE_DESIGN_SPECS.md`.
 
 ## Compatibilidad y rendimiento
 
-- Minecraft Java 1.21.4.
-- Java 21.
+- Minecraft Java 26.4.1.
+- Java 25.
 - Paper para servidor y Fabric para cliente.
 - Prioridad a equipos modestos: IA acotada, partículas moderadas y sin dependencias pesadas obligatorias.
 - No exigir GeckoLib por defecto; evaluar primero animación nativa o una solución ligera.
